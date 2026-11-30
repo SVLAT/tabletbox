@@ -1,10 +1,10 @@
 "use strict";
 globalThis.SvodCore = (() => {
   const categories = [
-    { id:"home", name:"Жильё", icon:"home", color:"#60c9f5", examples:"аренда квартира жилье коммуналка вода свет электричество интернет связь телефон etisalat e& dewa du" },
-    { id:"car", name:"Авто", icon:"car", color:"#789bff", examples:"машина автомобиль заправка заправился бензин топливо enoc adnoc мойка помыл шиномонтаж сервис парковка salik салик такси карим uber" },
-    { id:"food", name:"Еда", icon:"food", color:"#b4d4f6", examples:"еда обед ужин завтрак ресторан кафе кофе капучино латте бургер пицца продукты супермаркет магазин carrefour lulu viva talabat" },
-    { id:"other", name:"Прочее", icon:"other", color:"#8093b2", examples:"подарок одежда подписка кино игры цветы доставка техника" }
+    { id:"home", name:"Жильё", icon:"home", color:"#dfc38e", examples:"аренда квартира жилье коммуналка вода свет электричество интернет связь телефон etisalat e& dewa du" },
+    { id:"car", name:"Авто", icon:"car", color:"#ada798", examples:"машина автомобиль заправка заправился бензин топливо enoc adnoc мойка помыл шиномонтаж сервис парковка salik салик такси карим uber" },
+    { id:"food", name:"Еда", icon:"food", color:"#c99b7f", examples:"еда обед ужин завтрак ресторан кафе кофе капучино латте бургер пицца продукты супермаркет магазин carrefour lulu viva talabat" },
+    { id:"other", name:"Прочее", icon:"other", color:"#a4b3a6", examples:"подарок одежда подписка кино игры цветы доставка техника" }
   ];
   const normalized = s => s.toLocaleLowerCase("ru").replace(/ё/g,"е").trim();
   function grams(text) {
