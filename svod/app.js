@@ -174,13 +174,15 @@ function readFields(root,type){
 }
 function putRow(rows,entry){
   const old=rows.find(row=>row.id===entry.id);
-  if(old)Object.assign(old,entry);else rows.push(entry);
+  if(old)Object.assign(old,entry);else rows.push({...entry,createdAt:Date.now()});
 }
 function editor(type,record=null){
   const expense=type==="expense",list=expense?"expenses":"tasks";
   if(record===undefined)return;
   const entryId=record?.id||newId();
-  const defaultDate=type==="task"&&tabName==="tasks"&&taskFilter==="day"?selected:C.day();
+  let defaultDate=C.day();
+  if(type==="task"&&tabName==="tasks"&&taskFilter==="day")defaultDate=selected;
+  if(type==="expense"&&tabName==="history"&&!defaultDate.startsWith(month))defaultDate=month+"-01";
   show(record?(expense?"Редактировать расход":"Редактировать задачу"):(expense?"Добавить расход":"Добавить задачу"),'<form class="fields" id="form">'+fields({type,name:"",category:"other",date:defaultDate,legacy:Boolean(record&&!record.walletId),...record})+(demo&&!record?'<p class="quiet">Это демо. Изменения действуют до выхода из него.</p>':'')+errorSlot+'<button class="primary">Сохранить</button>'+(record?'<button type="button" class="danger" id="remove">Удалить</button>':'')+'</form>');
   const f=$("form");
   if(expense&&!record){const name=f.elements.namedItem("name"),cat=f.elements.namedItem("category"),price=f.elements.namedItem("price");let manualCat=false,manualPrice=false;cat.onchange=()=>manualCat=true;price.oninput=()=>manualPrice=true;
